@@ -1,12 +1,15 @@
 GIUS TV CLOUD 1.0 — implantação
 1. Crie um projeto Supabase exclusivo. Execute schema.sql no SQL Editor uma única vez.
 2. Authentication > Users: crie um usuário administrativo com e-mail e senha. Copie seu UUID.
-3. Execute o SQL abaixo, substituindo o UUID pelo usuário criado:
+3. Execute o SQL abaixo uma única vez (UUID já preenchido):
 WITH o AS (INSERT INTO public.organizations(name) VALUES ('UPA Rocinha') RETURNING id),
-m AS (INSERT INTO public.memberships(org_id,user_id) SELECT id,'UUID_DO_USUARIO'::uuid FROM o)
+m AS (INSERT INTO public.memberships(org_id,user_id) SELECT id,'c60767f9-4b75-4a16-bff0-d03c88f91698'::uuid FROM o)
 INSERT INTO public.channels(org_id,name) SELECT o.id,n FROM o CROSS JOIN (VALUES ('Recepção'),('Corredor'),('Refeitório')) AS t(n);
 4. Em config.js, coloque URL do projeto e chave publishable (ou anon). Nunca use service_role ou senha do banco.
 5. Hospede os arquivos HTML e JS juntos no GitHub Pages. Abra admin.html, entre, selecione o canal e publique. Copie o link da TV e abra em outro dispositivo.
 6. Teste alteração de conteúdo, comunicado, pausa e retomada. A TV consulta a nuvem a cada 5 segundos. Comandos muito próximos podem se sobrepor; não há confirmação de execução. Sem internet mantém o conteúdo atual enquanto a página estiver aberta.
 7. O link UUID permite leitura pública do conteúdo daquele canal. Não publique dados pessoais, clínicos ou confidenciais. Não há cadastro automático de dispositivos, monitoramento ou login de TV nesta fase. Desative enabled no SQL para revogar novas leituras. A TV pode continuar exibindo o conteúdo já carregado.
 8. A prévia local permanece no navegador do Studio; não é confirmação da exibição remota. O banco separa empresas por associação de usuários; provisionamento é manual. A versão não foi testada em um projeto Supabase real.
+
+FASE 4 — MEDIA
+Execute media.sql após schema.sql (se já implantado, execute somente media.sql). Substitua os arquivos HTML e JS mantendo sua configuração real em config.js. Entre no Studio, selecione o canal, envie mídias e use o botão Usar na fila. Revise duração, salve e publique. Limite por arquivo: 50 MiB ou limite inferior do projeto. Bucket público: qualquer pessoa com URL pode acessar a mídia. Não envie dados pessoais ou confidenciais. A biblioteca lista apenas arquivos da empresa selecionada. Exclusão foi omitida para evitar quebrar programações existentes. Não testado contra Supabase real.

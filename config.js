@@ -1,2 +1,2 @@
-export const URL = 'https://crscjswnvietvjgojrmo.supabase.co';
-export const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyc2Nqc3dudmlldHZqZ29qcm1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzQwMDMsImV4cCI6MjExMjQxMDAwM30.eDr73RWlt_0ZbcxCys319KWn7XKsteKj97Q--yq6s9g';
+export const URL = 'https://SEU-PROJETO.supabase.co';
+export const KEY = 'SUA_CHAVE_PUBLICAVEL_OU_ANON';
