@@ -1,2 +1,2 @@
-export const URL = 'https://vzqsvujbkpmyxyuvkpko.supabase.co';
-export const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6cXN2dWpia3BteXh5dXZrcGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDA2MDMsImV4cCI6MjExMjI3NjYwM30.y6HDmUfjrVnj_39c1haYP2YvWs4IwhZmwkjk3NSMrtk';
+export const URL = 'https://crscjswnvietvjgojrmo.supabase.co';
+export const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyc2Nqc3dudmlldHZqZ29qcm1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzQwMDMsImV4cCI6MjExMjQxMDAwM30.eDr73RWlt_0ZbcxCys319KWn7XKsteKj97Q--yq6s9g';
